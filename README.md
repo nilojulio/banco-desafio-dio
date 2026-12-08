@@ -7,7 +7,7 @@ Projeto do desafio *"Levando o Banco para Onde o Cliente Já Está: Um Agente Fi
 
 > ⚠️ **Demonstração com dados fictícios.** Todas as contas e transações vêm do **Plaid Sandbox** (banco de teste *First Platypus Bank*). Nenhuma pessoa real, nenhuma conta real, nenhuma operação bancária. Não há chave, token ou senha neste repositório nem nos prints.
 
-![Tela inicial do Banco Desafio DIO](prints/01-inicio.png)
+![Tela inicial do Banco Desafio DIO](01-inicio.png)
 
 ---
 
@@ -48,7 +48,7 @@ Pergunta no chat ──► Detector de intenção (palavras-chave) ──► Fun
 
 ### Tabelas consultadas na IA
 
-O resultado da consulta pela IA, com as tabelas de contas, as 5 transações mais recentes, as saídas por categoria e os 3 padrões de gasto, está em [`docs/relatorio-plaid.md`](docs/relatorio-plaid.md). Resumo:
+O resultado da consulta pela IA, com as tabelas de contas, as 5 transações mais recentes, as saídas por categoria e os 3 padrões de gasto, está em [`relatorio-plaid.md`](relatorio-plaid.md). Resumo:
 
 | Métrica | Resultado |
 |---|---|
@@ -98,12 +98,12 @@ Teste: pedir para listar os endpoints do grupo **Transaction** (no singular) e e
 | SMS da Plaid não aceita número do Brasil | Verificação só por SMS | Usar aplicativo autenticador (Google Authenticator) |
 | `ModuleNotFoundError: No module named 'plaid.api'` | `plaid-python` 48 mudou a estrutura e quebrou o `mcp-server-plaid` 0.1.1 | Rodar com `--with "plaid-python<48"` (usa a 47) |
 | Servidor não aparece na IA | O app não tinha sido reiniciado de verdade (fechar a janela só esconde o app no Windows) | Sair pelo ícone perto do relógio e abrir de novo |
-| Variáveis novas não chegam ao servidor | O app foi aberto antes de as variáveis serem criadas | Script [`docs/iniciar_plaid_mcp.py`](docs/iniciar_plaid_mcp.py), que lê as chaves direto das variáveis do Windows |
+| Variáveis novas não chegam ao servidor | O app foi aberto antes de as variáveis serem criadas | Script [`iniciar_plaid_mcp.py`](iniciar_plaid_mcp.py), que lê as chaves direto das variáveis do Windows |
 | `WinError 10054` no meio da consulta | Falha de rede passageira | Tentar de novo (até 3 vezes), sem recriar o Item |
 
 ## 4. A especificação mandada ao Lovable e o que ajustei
 
-O texto completo está em [`docs/prompt-lovable.md`](docs/prompt-lovable.md). Ele segue a **Etapa 1** do guia (páginas 25 a 28), com o meu nome de app e os **dados reais da consulta** no lugar da amostra, e sem backend, sem IA paga e sem chaves. Mandei primeiro no **modo Chat** (grátis), para o Lovable tirar dúvidas, e só depois pedi a construção.
+O texto completo está em [`prompt-lovable.md`](prompt-lovable.md). Ele segue a **Etapa 1** do guia (páginas 25 a 28), com o meu nome de app e os **dados reais da consulta** no lugar da amostra, e sem backend, sem IA paga e sem chaves. Mandei primeiro no **modo Chat** (grátis), para o Lovable tirar dúvidas, e só depois pedi a construção.
 
 **O Lovable fez 4 perguntas, e estas foram as minhas decisões:**
 1. **Resumo por categoria:** mostrar todas as saídas (US$ 33.448,38), marcar transferências como "não é consumo" e dar um subtotal de consumo.
@@ -123,11 +123,11 @@ O Lovable também criou **12 testes automáticos** (`src/test/bank.test.ts`) que
 
 | | |
 |---|---|
-| ![Contas](prints/02-contas.png) | ![Resumo por categoria](prints/03-resumo-por-categoria.png) |
+| ![Contas](02-contas.png) | ![Resumo por categoria](03-resumo-por-categoria.png) |
 | **Contas**: dívidas marcadas | **Resumo**: subtotal de consumo US$ 6.587,88 |
-| ![Alimentação](prints/04-alimentacao.png) | ![Valores em reais](prints/05-valores-em-reais.png) |
+| ![Alimentação](04-alimentacao.png) | ![Valores em reais](05-valores-em-reais.png) |
 | **Alimentação**: 9 registros, US$ 1.548,99 | **Melhoria**: valores também em R$ |
-| ![Recusa de Pix](prints/06-recusa-pix.png) | |
+| ![Recusa de Pix](06-recusa-pix.png) | |
 | **Segurança**: o Nilo recusa operações | |
 
 ## 7. O que faltaria para a Etapa 2
@@ -148,8 +148,8 @@ O Lovable também criou **12 testes automáticos** (`src/test/bank.test.ts`) que
 | `src/lib/bank/assistant.ts` | Detector de intenção e respostas do Nilo |
 | `src/components/chat/` | Interface do chat |
 | `src/test/bank.test.ts` | Testes dos valores de conferência |
-| `docs/` | Prompt do Lovable, relatório da Plaid e script do MCP |
-| `prints/` | Prints do app publicado |
+| `prompt-lovable.md`, `relatorio-plaid.md`, `iniciar_plaid_mcp.py` | Prompt do Lovable, relatório da Plaid e script do MCP |
+| `01-inicio.png` a `06-recusa-pix.png` | Prints do app publicado |
 
 ## Rodar localmente
 
