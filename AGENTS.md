@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Bank data lives in `src/lib/bank/data.ts`; all calculations in `src/lib/bank/finance.ts`; chat answers in `src/lib/bank/assistant.ts` (keyword rules, no AI). Why: Etapa 2 swaps data.ts for a server-side Plaid backend without touching the UI.
+- Never hardcode a total in UI or answers; compute it from finance.ts. Why: the spec forbids invented numbers.
+- The BRL rate lives only in `BRL_RATE` (finance.ts). Why: one place to change it.
+- Relative periods use `REFERENCE_DATE` from data.ts, never `new Date()`. Why: data is a fixed snapshot.
+- Chat history is browser-only (localStorage, `src/lib/bank/history.ts`). Why: Etapa 1 has no backend.
+- Reference totals are asserted in `src/test/bank.test.ts`; keep them passing.
