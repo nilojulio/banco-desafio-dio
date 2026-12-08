@@ -156,15 +156,81 @@ function noData(what: string, period: Period | null): Reply {
   };
 }
 
-const WRITE_OPS = ["pagar ", "transferir", "fazer pix", "mandar pix", "enviar pix", "pix para", "contratar", "pedir emprestimo", "solicitar", "investir ", "aplicar ", "sacar", "depositar"];
+/** Pedidos de operação — sem acento, em qualquer posição da frase. */
+const OPERATION_WORDS = [
+  "pix",
+  "transferir",
+  "transfira",
+  "transferindo",
+  "transferencia",
+  "transferencias",
+  "pagar",
+  "pague",
+  "pagamento",
+  "pagamentos",
+  "boleto",
+  "emprestimo",
+  "emprestimos",
+  "investir",
+  "sacar",
+  "saque",
+  "depositar",
+  "aplicar",
+  "aplicacao",
+  "contratar",
+  "solicitar",
+  "pedir",
+];
+
+/**
+ * Quando esses mesmos termos aparecem como assunto de uma consulta
+ * ("gastos com pagamento de empréstimo", "minhas transferências de saída"),
+ * não é um pedido de operação.
+ */
+const CONSULTING_WORDS = [
+  "quanto",
+  "gastei",
+  "gastos",
+  "gastar",
+  "gastou",
+  "resum",
+  "extrato",
+  "transac",
+  "moviment",
+  "saldo",
+  "categor",
+  "recebi",
+  "enviadas",
+  "recebidas",
+  "entrada",
+  "saidas",
+  "consultar",
+  "mostrar",
+  "listar",
+  "ver",
+  "historico",
+  "onde",
+  "qual",
+  "quais",
+  "minhas",
+  "meus",
+  "devo",
+];
+
+const OPERATION_RE = new RegExp(`\\b(${OPERATION_WORDS.join("|")})\\b`);
+
+export function isOperationRequest(t: string): boolean {
+  if (!OPERATION_RE.test(t)) return false;
+  return !has(t, ...CONSULTING_WORDS);
+}
 
 export function answer(input: string): Reply {
   const t = normalize(input);
   if (!t) return { text: "Escreva uma pergunta para eu poder ajudar.", blocks: [] };
 
-  if (has(t, ...WRITE_OPS)) {
+  if (isOperationRequest(t)) {
     return {
-      text: "Esta demonstração só consulta informações. Não faço pagamentos, transferências, Pix, contratação de crédito nem qualquer outra operação. Posso ajudar com:",
+      text: "Eu não faço operações bancárias como Pix, transferências ou pagamentos. Este é um app de demonstração só para consultar contas, saldos e gastos fictícios.",
       blocks: [{ type: "suggestions", items: SUGGESTIONS }],
     };
   }

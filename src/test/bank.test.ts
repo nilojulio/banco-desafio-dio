@@ -54,7 +54,19 @@ describe("respostas", () => {
     expect(r.text).not.toMatch(/US\$/);
   });
   it("operações de escrita são recusadas", () => {
-    expect(answer("quero transferir 100 dólares").text).toMatch(/só consulta/);
+    expect(answer("quero transferir 100 dólares").text).toMatch(/não faço operações bancárias/);
+  });
+  it("pedido de Pix sem acento e fora do início é recusado com sugestões", () => {
+    const r = answer("faça um pix de 100 reais");
+    expect(r.text).toBe(
+      "Eu não faço operações bancárias como Pix, transferências ou pagamentos. Este é um app de demonstração só para consultar contas, saldos e gastos fictícios.",
+    );
+    expect(r.blocks.some((b) => b.type === "suggestions")).toBe(true);
+  });
+  it("consulta sobre pagamento de empréstimo não é tratada como operação", () => {
+    const r = answer("gastos com pagamento de empréstimo");
+    expect(r.text).not.toMatch(/não faço operações bancárias/);
+    expect(r.blocks.some((b) => b.type === "transactions")).toBe(true);
   });
   it("formato de moeda", () => {
     expect(formatUSD(1234.56)).toBe("US$ 1.234,56");
